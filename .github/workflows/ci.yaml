@@ -101,7 +101,7 @@ jobs:
           cache-from: type=gha
 
       - name: Update Kubernetes manifests with new image tag
-        if:   github.ref == 'refs/heads/main' && github.event_name = 'push'
+        if:   github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
           SHORT_SHA=$(git rev-parse --short=7 {{ github.sha }})
           NEW_IMAGE= "ghcr.io/${{ github.repository_owner }}/url-monitor-devops:sha-${SHORT_SHA}"
