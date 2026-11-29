@@ -104,7 +104,8 @@ jobs:
         if:   github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
           SHORT_SHA=$(git rev-parse --short=7 ${{ github.sha }})
-          NEW_IMAGE="ghcr.io/${{ github.repository_owner }}/url-monitor-devops:sha-${SHORT_SHA}"
+          OWNER="${{ github.repository_owner }}"
+          NEW_IMAGE="ghcr.io/${OWNER,,}/url-monitor-devops:sha-${SHORT_SHA}"
 
           sed -i "s|image: ghcr.io/.*/url-monitor-devops:.*|image: ${NEW_IMAGE}|g" \
             k8s/api/deployment.yaml \

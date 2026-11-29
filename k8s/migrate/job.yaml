@@ -18,7 +18,7 @@ spec:
 
       containers:
         - name: migrator
-          image: ghcr.io/Bahnooos/url-monitor-devops:sha-d78e1d7
+          image: ghcr.io/bahnooos/url-monitor-devops:sha-d78e1d7
           imagePullPolicy: Always
           command: ["alembic", "upgrade", "head"]
           ports:
