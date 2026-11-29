@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: migrator
+  name: migrate
   namespace: url-monitor
 spec:
   backoffLimit: 4
