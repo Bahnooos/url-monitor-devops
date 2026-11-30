@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: beat
-          image: ghcr.io/bahnooos/url-monitor-devops:sha-d78e1d7
+          image: ghcr.io/bahnooos/url-monitor-devops:sha-7516a3b
           imagePullPolicy: Always
           command: ["celery", "-A", "app.worker", "beat", "--loglevel=info"]
           envFrom:

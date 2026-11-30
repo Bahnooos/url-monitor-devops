@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/bahnooos/url-monitor-devops:sha-d78e1d7
+          image: ghcr.io/bahnooos/url-monitor-devops:sha-7516a3b
           imagePullPolicy: Always
           command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
           ports:
