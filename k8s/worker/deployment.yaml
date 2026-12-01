@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: worker
-          image: ghcr.io/bahnooos/url-monitor-devops:sha-9db017f
+          image: ghcr.io/bahnooos/url-monitor-devops:sha-64e88df
           imagePullPolicy: Always
           command: ["celery", "-A", "app.worker", "worker", "--loglevel=info", "--concurrency=2"]
           envFrom:
