@@ -15,7 +15,7 @@ secrets:
   redisUrl: "redis://redis-service:6379/0"
 
 api:
-  replicas: 2
+  replicas: 3
   port: 8000
   serviceType: ClusterIP
   resources:
