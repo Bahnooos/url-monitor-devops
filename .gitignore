@@ -5,3 +5,14 @@ __pycache__/
 .env.docker
 .pytest_cache/
 .ruff_cache/
+
+# Terraform files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Environment files
+.env
+.env.*
+!.env.example
