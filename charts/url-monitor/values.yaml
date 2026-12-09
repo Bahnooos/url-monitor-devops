@@ -60,6 +60,5 @@ migrate:
   enabled: true
   backoffLimit: 4
 
-# add Prometheus and grafana then make it true
 monitoring:
   enabled: false
