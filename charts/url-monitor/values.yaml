@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/bahnooos/url-monitor-devops
-  tag: sha-dc5a115
+  tag: sha-61bcd20
   pullPolicy: Always
 
 config:
