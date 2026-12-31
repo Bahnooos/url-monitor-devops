@@ -1,0 +1,11 @@
+---
+- name: Verify URL Monitor EKS Cluster Health
+  hosts: eks_ops
+  gather_facts: false
+  vars:
+    aws_region: eu-north-1
+    cluster_name: url-monitor-dev
+    app_namespace: url-monitor
+
+  roles:
+    - eks_smoke_test

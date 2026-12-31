@@ -1,0 +1,37 @@
+---
+- name: Update kubeconfig for AWS EKS
+  ansible.builtin.command:
+    cmd: "aws eks update-kubeconfig --region {{ aws_region }} --name {{ cluster_name }}"
+  changed_when: false
+
+- name: Get all pods in url-monitor namespace
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ app_namespace }}"
+  register: app_pods
+
+- name: Assert all pods are Running or Succeeded
+  ansible.builtin.assert:
+    that:
+      - item.status.phase in ['Running', 'Succeeded']
+    fail_msg: "Pod {{ item.metadata.name }} is in state {{ item.status.phase }}"
+    success_msg: "Pod {{ item.metadata.name }} is healthy ({{ item.status.phase }})"
+  loop: "{{ app_pods.resources }}"
+  loop_control:
+    label: "{{ item.metadata.name }}"
+
+- name: Check ArgoCD Application status
+  kubernetes.core.k8s_info:
+    api_version: argoproj.io/v1alpha1
+    kind: Application
+    name: url-monitor
+    namespace: argocd
+  register: argocd_app
+
+- name: Assert ArgoCD Application is Synced and Healthy
+  ansible.builtin.assert:
+    that:
+      - argocd_app.resources | length > 0
+      - argocd_app.resources[0].status.sync.status == 'Synced'
+      - argocd_app.resources[0].status.health.status == 'Healthy'
+    fail_msg: "ArgoCD app is NOT Synced/Healthy!"
